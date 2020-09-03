@@ -15,5 +15,6 @@ __To start the project first start the Node API__
 2. npm start
 
 __Now navigate to parent directory and run the below cmd to render the Web UI in browser__
+
 3. npm start
 
