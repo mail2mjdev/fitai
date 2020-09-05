@@ -15,8 +15,10 @@ app.use(bodyParser.urlencoded({
 }));
 app.use(bodyParser.json({limit: "50mb"}));
 
+var tempArr = []
+
 const uploadImage = async (req, res, next) => {
-    console.log(`Upload Image`)
+    //console.log(`Upload Image`)
     try {
         // to declare some path to store your converted image
         const counter = req.body.counter;
@@ -29,9 +31,13 @@ const uploadImage = async (req, res, next) => {
         fs.writeFileSync(path, base64Data,  {encoding: 'base64'});
 
         if(counter%3 === 0){
-          console.log("next")
+          //console.log("next")
+          tempArr.push(`image_${counter}.png`)
+          req.body.filesdata = tempArr.toString()
+
           next()
         } else {
+          tempArr.push(`image_${counter}.png`)
           //return res.send("done");
           return res.json({ res: 'done' })
         }
@@ -46,8 +52,8 @@ app.post('/upload/image', uploadImage, triggerScript)
 function triggerScript(req, res, next){
 
     var spawn = require("child_process").spawn; 
-    var process = spawn('python',["./script_mobile.py"] ); 
-
+    var process = spawn('python',["./script_mobile.py", req.body.filesdata] ); 
+    tempArr = []
   
     // Takes stdout data from script which executed 
     // with arguments and send this data to res object 

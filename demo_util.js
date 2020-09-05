@@ -151,7 +151,8 @@ export function jumping_jack_calc(keypoints, minConfidence, ctx, wko_started){
 
 export function weight_lifting_calc(keypoints, minConfidence, ctx, wko_started){
 
-  const right_ident = keypoints[8].score > minConfidence && keypoints[8].score > minConfidence
+  //const right_ident = keypoints[8].score > minConfidence && keypoints[8].score > minConfidence
+  const right_ident = keypoints[8].score > minConfidence && keypoints[10].score > minConfidence
   const left_ident = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
 
   if (right_ident && left_ident && wko_started == 1) {  

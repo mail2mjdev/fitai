@@ -5,6 +5,7 @@ import random
 import os
 import os.path
 from os import path
+import sys
 
 net = cv2.dnn.readNet("yolov3.weights","yolov3.cfg") # Original yolov3
 #net = cv2.dnn.readNet("yolov3-tiny.weights","yolov3-tiny.cfg") #Tiny Yolo
@@ -12,10 +13,14 @@ classes = ["cell phone"]
 with open("coco.names","r") as f:
     classes = [line.strip() for line in f.readlines()]
 # Images path
-images_path = os.listdir('frames') # glob.glob(r"./frames/*.png")
 
 #print(images_path)
-def detect_dumbell_movement():
+def detect_dumbell_movement(files):
+    #images_path = os.listdir('frames') # glob.glob(r"./frames/*.png")
+    fp = open("fl.txt", 'a+')
+    fp.write(files)
+    fp.close()
+    images_path = files.split(",")
     # f = open("test.txt", "a")
     # f.write("no")
     # f.close()
@@ -119,17 +124,18 @@ def detect_dumbell_movement():
             # f = open("output.txt", "a")
             # f.write("no")
             # f.close()
-            print("no", end ="", sep="")
+            resp = "no"
         else:
             # if(path.exists("/home/sunil/Desktop/object detection/dumbell-objectdetect/output.txt")):
             #     os.remove("/home/sunil/Desktop/object detection/dumbell-objectdetect/output.txt")
             # f = open("output.txt", "a")
             # f.write("yes")
             # f.close()
-            print("yes", end ="", sep="")
+            #print("yes", end ="", sep="")
+            resp = "yes"
         #cv2.imshow("Image", img)
         #key = cv2.waitKey(0)
     #cv2.destroyAllWindows()
     
     return resp
-detect_dumbell_movement()
+print(detect_dumbell_movement( sys.argv[1] ))

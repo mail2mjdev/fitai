@@ -38,6 +38,7 @@ var last_rep = 0;
 const stats = new Stats();
 
 var imgCtr = 100;
+var imgData = ""
 /**
  * Loads a the camera to be used in the demo
  *
@@ -408,7 +409,7 @@ function detectPoseInRealTime(video, net) {
        * file stream modify object extract image
        */
       // init new image obj
-      var imgData = canvas.toDataURL();
+      
       //console.log(imgData)
       // base64 to image buffer
       // var data = imgData.replace(/^data:image\/\w+;base64,/, "");
@@ -417,29 +418,17 @@ function detectPoseInRealTime(video, net) {
       //fs.writeFileSync('./frame/image.png', buf)
       // Data which will write in a file. 
       if(wko_started === 1 && timer !== 0){
+        imgData = canvas.toDataURL();
         
         setTimeout( function(){
           
-          // fetch('http://localhost:3000/upload/image', {
-          // headers: { "Content-Type": "application/json; charset=utf-8" },
-          // method: 'POST',
-          //   body: JSON.stringify({
-          //     base64image: imgData,
-          //     counter: imgCtr
-          //   })
-          // })
-          // .then((res)=>{
-          //   console.log(res)
-          // }).catch((err)=>{
-
-          // })
           axios.post('http://localhost:3000/upload/image',
               {
                 base64image: imgData,
                 counter: imgCtr
               }).then((res)=>{
                 console.log(res["data"]["res"])
-                if(!res["data"]["res"].includes("yes")){
+                if(res["data"]["res"] == "no"){
                   //console.log("******************** No dumbell Movement **********************")
                   ctx.font = "18px Exo"; 
                   ctx.fillStyle = "red";
@@ -448,13 +437,13 @@ function detectPoseInRealTime(video, net) {
               }).catch((err)=>{
                 //console.log(err)
               })
-          if (imgCtr === 300){
-            imgCtr = 0
-          }
+          // if (imgCtr === 300){
+          //   imgCtr = 0
+          // }
           imgCtr += 100;
           
         }, 
-        1000 )
+        300 )
         
       }
       
