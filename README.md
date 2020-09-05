@@ -12,7 +12,7 @@
 
 __To start the project first start the Node API__
 1. cd backend
-2. npm start
+2. npm install
 
 __Now navigate to parent directory and run the below cmd to render the Web UI in browser__
 
