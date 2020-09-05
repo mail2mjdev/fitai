@@ -18,3 +18,4 @@ __Now navigate to parent directory and run the below cmd to render the Web UI in
 
 3. npm start
 
+[Note: Put all required yolo files in backend directory]
