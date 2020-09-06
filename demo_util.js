@@ -196,6 +196,56 @@ export function weight_lifting_calc(keypoints, minConfidence, ctx, wko_started){
   return 0;
 }
 
+export function dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started){
+
+  //const right_ident = keypoints[8].score > minConfidence && keypoints[8].score > minConfidence
+  const right_ident = keypoints[8].score > minConfidence && keypoints[10].score > minConfidence
+  const left_ident = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
+
+  if (right_ident && left_ident && wko_started == 1) {
+
+      const delta_rx = keypoints[8].position.x - keypoints[6].position.x;
+      //console.log(keypoints[10], keypoints[8])
+      const delta_ry = keypoints[7].position.y - keypoints[5].position.y;
+      const right_teta = Math.atan2(delta_ry, delta_rx) * 180 / Math.PI;
+      //console.log(`keypoints[10].position.x`, keypoints[10].position.x, ` -- `, `keypoints[8].position.x`, keypoints[8].position.x)
+
+      const delta_lx = keypoints[8].position.x - keypoints[6].position.x;
+      const delta_ly = keypoints[7].position.y - keypoints[5].position.y;
+      const left_teta = Math.atan2(delta_ly, delta_lx) * 180 / Math.PI;
+      //console.log(`keypoints[9].position.x`, keypoints[9].position.x, ` -- `, `keypoints[7].position.x`, keypoints[7].position.x)
+      //console.log(right_teta);
+      
+      if (right_teta > 0){
+        ctx.font = "25px Arial";
+        //ctx.fillStyle = "red";
+        ctx.fillText('Down', 10, 50,);
+        if (prev == 0){
+          prev = -1;
+          return 0;
+        }
+        else if (prev == 1){
+          prev = -1;
+          return 1;
+        }
+      }
+      else if(right_teta  < 0){
+        ctx.font = "25px Arial";
+        //ctx.fillStyle = "green";
+        ctx.fillText('Up', 10, 50,);
+        if (prev == 0){
+          prev = 1;
+          return 0;
+        }
+        else if (prev == -1){
+          prev = 1;
+          return 1;
+        }
+      }
+    }
+  return 0;
+}
+
 
 export function global_zero(){
   prev = 0;
@@ -223,6 +273,9 @@ export function drawKeypoints(keypoints, minConfidence, ctx,
   }
   else if (activity == 'Jumping jack'){
     return jumping_jack_calc(keypoints, minConfidence, ctx, wko_started);
+  }
+  else if (activity == 'Dumbell Lifting'){
+    return dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started)
   }
   else{
     return 0

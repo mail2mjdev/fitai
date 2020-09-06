@@ -157,7 +157,7 @@ function setupGui(cameras, net) {
 
   let activity = gui.addFolder('Workout');
   activityController =
-      activity.add(guiState.activity, 'Activity', ['Weight Lifting', 'Jumping jack']);
+      activity.add(guiState.activity, 'Activity', ['Weight Lifting', 'Jumping jack', 'Dumbell Lifting']);
   guiState.atividade = guiState.activity.activity;
   activity.add(guiState.activity, 'Repetitions', 0, 50);
   activity.add(guiState.activity, 'Duration_min', 0, 180).name('Duration (sec)');
@@ -210,6 +210,15 @@ function setupGui(cameras, net) {
     // jj.classList.remove("workout-active")
     document.getElementById('weight-lift').classList.add("workout-active")
     guiState.activity.Activity = "Weight Lifting"
+  
+  })
+
+  document.getElementById('dumbell-lift').addEventListener('click', function(){
+
+    // let jj = document.getElementById('jumping-jack')
+    // jj.classList.remove("workout-active")
+    document.getElementById('dumbell-lift').classList.add("workout-active")
+    guiState.activity.Activity = "Dumbell Lifting"
   
   })
   // document.getElementById('jumping-jack').addEventListener('click', function(){
@@ -408,44 +417,33 @@ function detectPoseInRealTime(video, net) {
       /***
        * file stream modify object extract image
        */
-      // init new image obj
-      
-      //console.log(imgData)
-      // base64 to image buffer
-      // var data = imgData.replace(/^data:image\/\w+;base64,/, "");
-      // var buf = Buffer.from(data, 'base64');
-      // sync filestream call write image
-      //fs.writeFileSync('./frame/image.png', buf)
-      // Data which will write in a file. 
-      if(wko_started === 1 && timer !== 0){
-        imgData = canvas.toDataURL();
+
+      // if(wko_started === 1 && timer !== 0){
+      //   imgData = canvas.toDataURL();
         
-        setTimeout( function(){
+      //   setTimeout( function(){
           
-          axios.post('http://localhost:3000/upload/image',
-              {
-                base64image: imgData,
-                counter: imgCtr
-              }).then((res)=>{
-                console.log(res["data"]["res"])
-                if(res["data"]["res"] == "no"){
-                  //console.log("******************** No dumbell Movement **********************")
-                  ctx.font = "18px Exo"; 
-                  ctx.fillStyle = "red";
-                  ctx.fillText('No Dumbells are available!', wd/3, 30,);
-                }
-              }).catch((err)=>{
-                //console.log(err)
-              })
-          // if (imgCtr === 300){
-          //   imgCtr = 0
-          // }
-          imgCtr += 100;
+      //     axios.post('http://localhost:3000/upload/image',
+      //         {
+      //           base64image: imgData,
+      //           counter: imgCtr
+      //         }).then((res)=>{
+      //           console.log(res["data"]["res"])
+      //           if(res["data"]["res"] == "no"){
+      //             //console.log("******************** No dumbell Movement **********************")
+      //             ctx.font = "18px Exo"; 
+      //             ctx.fillStyle = "red";
+      //             ctx.fillText('No Dumbells are available!', wd/3, 30,);
+      //           }
+      //         }).catch((err)=>{
+      //           //console.log(err)
+      //         })
+      //     imgCtr += 100;
           
-        }, 
-        300 )
+      //   }, 
+      //   300 )
         
-      }
+      // }
       
 
       ctx.restore();
@@ -513,10 +511,13 @@ function detectPoseInRealTime(video, net) {
                 ctx.fillText('Duration: ' + act_dur + 's', 430, 90,);
                 //ctx.fillText('Duration: ' + act_dur + 's', 10, 90,);
                 
-                if (guiState.activity.Activity == 'Weight Lifting' && Math.round(rep_count/2) == guiState.activity.Repetitions){
+                if (guiState.activity.Activity == 'Weight Lifting' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
                   done = 1
                 }
                 else if (guiState.activity.Activity == 'Jumping jack' && act_dur == guiState.activity.Duration_min){
+                  done = 1
+                }
+                 else if (guiState.activity.Activity == 'Dumbell Lifting' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
                   done = 1
                 }
               }, 1000);
@@ -544,6 +545,11 @@ function detectPoseInRealTime(video, net) {
               global_zero();
             }
             timer = 0;
+          }else if (guiState.activity.Activity == 'Dumbell Lifting'){
+            //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
+            ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
+            rep_count = 0;
+            global_zero();
           }
           else if (rep_count != guiState.activity.Repetitions || done == 0){
             wko_started = 0;
