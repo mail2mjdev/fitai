@@ -199,26 +199,23 @@ export function weight_lifting_calc(keypoints, minConfidence, ctx, wko_started){
 export function dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started){
 
   //const right_ident = keypoints[8].score > minConfidence && keypoints[8].score > minConfidence
-  const right_ident = keypoints[8].score > minConfidence && keypoints[10].score > minConfidence
-  const left_ident = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
+  const right_ident_dp = keypoints[8].score > minConfidence && keypoints[10].score > minConfidence
+  const left_ident_dp = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
 
-  if (right_ident && left_ident && wko_started == 1) {
+  if (right_ident_dp && left_ident_dp && wko_started == 1) {
 
-      const delta_rx = keypoints[8].position.x - keypoints[6].position.x;
-      //console.log(keypoints[10], keypoints[8])
-      const delta_ry = keypoints[7].position.y - keypoints[5].position.y;
-      const right_teta = Math.atan2(delta_ry, delta_rx) * 180 / Math.PI;
+      const delta_rx_dp = keypoints[8].position.x - keypoints[6].position.x;
+      const delta_ry_dp = keypoints[7].position.y - keypoints[5].position.y;
+      const right_teta_dp = Math.atan2(delta_ry_dp, delta_rx_dp) * 180 / Math.PI;
       //console.log(`keypoints[10].position.x`, keypoints[10].position.x, ` -- `, `keypoints[8].position.x`, keypoints[8].position.x)
 
-      const delta_lx = keypoints[8].position.x - keypoints[6].position.x;
-      const delta_ly = keypoints[7].position.y - keypoints[5].position.y;
-      const left_teta = Math.atan2(delta_ly, delta_lx) * 180 / Math.PI;
-      //console.log(`keypoints[9].position.x`, keypoints[9].position.x, ` -- `, `keypoints[7].position.x`, keypoints[7].position.x)
-      //console.log(right_teta);
+      const delta_lx_dp = keypoints[8].position.x - keypoints[6].position.x;
+      const delta_ly_dp = keypoints[7].position.y - keypoints[5].position.y;
+      const left_teta = Math.atan2(delta_ly_dp, delta_lx_dp) * 180 / Math.PI;
       
-      if (right_teta > 0){
+      if (right_teta_dp > 0){
         ctx.font = "25px Arial";
-        //ctx.fillStyle = "red";
+        ctx.fillStyle = "red";
         ctx.fillText('Down', 10, 50,);
         if (prev == 0){
           prev = -1;
@@ -229,9 +226,9 @@ export function dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started)
           return 1;
         }
       }
-      else if(right_teta  < 0){
+      else if(right_teta_dp  < 0){
         ctx.font = "25px Arial";
-        //ctx.fillStyle = "green";
+        ctx.fillStyle = "green";
         ctx.fillText('Up', 10, 50,);
         if (prev == 0){
           prev = 1;
@@ -246,10 +243,111 @@ export function dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started)
   return 0;
 }
 
+export function workout_calc(keypoints, minConfidence, ctx, wko_started){
+
+  // dumbell press
+  // 8 -> right elbow || 6 right wrist
+  const right_ident_dp = keypoints[8].score > minConfidence && keypoints[6].score > minConfidence
+  const left_ident_dp = keypoints[7].score > minConfidence && keypoints[5].score > minConfidence
+  // check wrist above shoulder
+  const right_wrist_y = keypoints[10].position.y
+  const right_shoulder_y = keypoints[6].position.y
+  const left_wrist_y = keypoints[9].position.y
+  const left_shoulder_y = keypoints[5].position.y
+  if (right_ident_dp && left_ident_dp && wko_started == 1 && (right_wrist_y < right_shoulder_y && left_wrist_y < left_shoulder_y) ) {
+      console.log("Dumbell Press")
+      const delta_rx_dp = keypoints[8].position.x - keypoints[6].position.x;
+      const delta_ry_dp = keypoints[7].position.y - keypoints[5].position.y;
+      const right_teta_dp = Math.atan2(delta_ry_dp, delta_rx_dp) * 180 / Math.PI;
+      //console.log("right elbox x :",keypoints[8].position.x , " right shoulder x",keypoints[6].position.x, "Shoulder press ang : ", right_teta_dp)
+      //console.log(`keypoints[10].position.x`, keypoints[10].position.x, ` -- `, `keypoints[8].position.x`, keypoints[8].position.x)
+
+      const delta_lx_dp = keypoints[8].position.x - keypoints[6].position.x;
+      const delta_ly_dp = keypoints[7].position.y - keypoints[5].position.y;
+      const left_teta = Math.atan2(delta_ly_dp, delta_lx_dp) * 180 / Math.PI;
+      
+      if (right_teta_dp > 0){
+        ctx.font = "25px Arial";
+        ctx.fillStyle = "red";
+        ctx.fillText('Dumbell Press Down', 10, 50,);
+        if (prev == 0){
+          prev = -1;
+          return 0;
+        }
+        else if (prev == 1){
+          prev = -1;
+          return 1;
+        }
+      }
+      else if(right_teta_dp  < 0){
+        ctx.font = "25px Arial";
+        ctx.fillStyle = "green";
+        ctx.fillText('Dumbell Press Up', 10, 50,);
+        if (prev == 0){
+          prev = 1;
+          return 0;
+        }
+        else if (prev == -1){
+          prev = 1;
+          return 1;
+        }
+      }
+    }
+
+    // bisep curl
+    // 8 -> right elbow || 10 right wrist
+    const right_ident = keypoints[8].score > minConfidence && keypoints[10].score > minConfidence
+    // 7 -> left elbow || 9 left wrist
+    const left_ident = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
+  
+    if (right_ident && left_ident && wko_started == 1 && (right_wrist_y > right_shoulder_y || left_wrist_y > left_shoulder_y)) {  
+        console.log("Bisecp Curl")
+
+        const delta_rx = keypoints[10].position.x - keypoints[8].position.x;
+        const delta_ry = keypoints[10].position.y - keypoints[8].position.y;
+        const right_teta = Math.atan2(delta_ry, delta_rx) * 180 / Math.PI;
+  
+        const delta_lx = keypoints[9].position.x - keypoints[7].position.x;
+        const delta_ly = keypoints[9].position.y - keypoints[7].position.y;
+        const left_teta = Math.atan2(delta_ly, delta_lx) * 180 / Math.PI;
+    
+        //console.log(right_teta);
+        
+        if (right_teta > 0){
+          ctx.font = "25px Arial";
+          //ctx.fillStyle = "red";
+          ctx.fillText('Biceps Curl Down', 10, 50,);
+          if (prev == 0){
+            prev = -1;
+            return 0;
+          }
+          else if (prev == 1){
+            prev = -1;
+            return 1;
+          }
+        }
+        else if(right_teta  < 0){
+          ctx.font = "25px Arial";
+          //ctx.fillStyle = "green";
+          ctx.fillText('Biceps Curl Up', 10, 50,);
+          if (prev == 0){
+            prev = 1;
+            return 0;
+          }
+          else if (prev == -1){
+            prev = 1;
+            return 1;
+          }
+        }
+      }
+
+  return 0;
+}
 
 export function global_zero(){
   prev = 0;
 }
+
 export function drawKeypoints(keypoints, minConfidence, ctx, 
   repetitions, wko_started, activity, scale = 1) {
   //console.log(repetitions);
@@ -276,6 +374,9 @@ export function drawKeypoints(keypoints, minConfidence, ctx,
   }
   else if (activity == 'Dumbell Lifting'){
     return dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started)
+  }
+  else if (activity == 'Workout'){
+    return workout_calc(keypoints, minConfidence, ctx, wko_started)
   }
   else{
     return 0

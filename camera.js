@@ -157,7 +157,7 @@ function setupGui(cameras, net) {
 
   let activity = gui.addFolder('Workout');
   activityController =
-      activity.add(guiState.activity, 'Activity', ['Weight Lifting', 'Jumping jack', 'Dumbell Lifting']);
+      activity.add(guiState.activity, 'Activity', ['Weight Lifting', 'Jumping jack', 'Dumbell Lifting', 'Workout']);
   guiState.atividade = guiState.activity.activity;
   activity.add(guiState.activity, 'Repetitions', 0, 50);
   activity.add(guiState.activity, 'Duration_min', 0, 180).name('Duration (sec)');
@@ -175,7 +175,8 @@ function setupGui(cameras, net) {
 
   // trigger workout
   document.getElementById('start-workout').addEventListener('click', function(){
-
+    /// for auto detect workout 
+    guiState.activity.Activity = "Workout"
     act_dur = 0;
     let rep_val = document.getElementById('rep-input').value;
     let dur_val = document.getElementById('dur-input').value;
@@ -430,13 +431,13 @@ function detectPoseInRealTime(video, net) {
       //         }).then((res)=>{
       //           console.log(res["data"]["res"])
       //           if(res["data"]["res"] == "no"){
-      //             //console.log("******************** No dumbell Movement **********************")
+
       //             ctx.font = "18px Exo"; 
       //             ctx.fillStyle = "red";
       //             ctx.fillText('No Dumbells are available!', wd/3, 30,);
       //           }
       //         }).catch((err)=>{
-      //           //console.log(err)
+
       //         })
       //     imgCtr += 100;
           
@@ -519,6 +520,8 @@ function detectPoseInRealTime(video, net) {
                 }
                  else if (guiState.activity.Activity == 'Dumbell Lifting' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
                   done = 1
+                } else if (guiState.activity.Activity == 'Workout' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
+                  done = 1
                 }
               }, 1000);
             }
@@ -546,6 +549,11 @@ function detectPoseInRealTime(video, net) {
             }
             timer = 0;
           }else if (guiState.activity.Activity == 'Dumbell Lifting'){
+            //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
+            ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
+            rep_count = 0;
+            global_zero();
+          }else if (guiState.activity.Activity == 'Workout'){
             //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
             ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
             rep_count = 0;
