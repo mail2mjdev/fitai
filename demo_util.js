@@ -22,6 +22,8 @@ const color = 'chartreuse';
 const boundingBoxColor = 'darkGrey';
 const lineWidth = 2;
 var prev = 0;
+let counterBC = 0;
+let counterDP = 0;
 // export const tryResNetButtonName = 'tryResNetButton';
 // export const tryResNetButtonText = '[New] Try ResNet50';
 // const tryResNetButtonTextCss = 'width:100%;text-decoration:underline;';
@@ -276,6 +278,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
         }
         else if (prev == 1){
           prev = -1;
+          counterDP += 1;
           return 1;
         }
       }
@@ -289,6 +292,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
         }
         else if (prev == -1){
           prev = 1;
+          
           return 1;
         }
       }
@@ -323,6 +327,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           }
           else if (prev == 1){
             prev = -1;
+            counterBC += 1;
             return 1;
           }
         }
@@ -336,12 +341,23 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           }
           else if (prev == -1){
             prev = 1;
+            
             return 1;
           }
         }
       }
 
   return 0;
+}
+
+export function finalStat(){
+  //console.log();
+  if (counterDP > 0 && counterBC === 0 )
+    return `Dumbell Press : ${counterDP}`
+  else if (counterBC > 0 && counterDP === 0)
+    return `Biceps Curl : ${counterBC}`
+  else if (counterBC > 0 && counterDP > 0)
+    return `Biceps Curl : ${counterBC}, Dumbell Press : ${counterDP}`
 }
 
 export function global_zero(){

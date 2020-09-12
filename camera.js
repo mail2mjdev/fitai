@@ -20,7 +20,7 @@ import Stats from 'stats.js';
 import axios from 'axios'; //import axios from 'axios';
 // import { fs } from "fs";
 
-import {drawBoundingBox, drawKeypoints, drawSkeleton, isMobile, toggleLoadingUI, global_zero} from './demo_util';
+import {drawBoundingBox, drawKeypoints, drawSkeleton, isMobile, toggleLoadingUI, global_zero, finalStat} from './demo_util';
 import Axios from 'axios';
 
 let wd = 600; //window.innerWidth - 20;
@@ -530,12 +530,15 @@ function detectPoseInRealTime(video, net) {
             if (wko_started == 1){
               last_rep = rep_count;
             }
+            var finalCtrStat = finalStat();
             wko_started = 0;
             ctx.font = "24px Exo"; 
             ctx.fillStyle = "green";
             //ctx.fillText('DONE!!', 210, 250,); (wd/3.3), (ht/2)
             //ctx.fillText('Completed!', (wd/2.4), (ht/2),);
             ctx.fillText('Completed!', (600/2.4), (500/2),);
+
+            ctx.fillText(finalCtrStat, (600/4), (600/2),);
             if (guiState.activity.Activity == 'Weight Lifting'){
               //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
               ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
