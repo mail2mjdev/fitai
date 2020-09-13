@@ -200,9 +200,7 @@ function setupGui(cameras, net) {
       wko_started = 0
       done = 0
       global_zero();
-      act_dur = 0;
-
-      
+      act_dur = 0;  
   })
 
   document.getElementById('weight-lift').addEventListener('click', function(){
@@ -419,32 +417,32 @@ function detectPoseInRealTime(video, net) {
        * file stream modify object extract image
        */
 
-      // if(wko_started === 1 && timer !== 0){
-      //   imgData = canvas.toDataURL();
+      if(wko_started === 1 && timer !== 0){
+         imgData = canvas.toDataURL();
         
-      //   setTimeout( function(){
+        setTimeout( function(){
           
-      //     axios.post('http://localhost:3000/upload/image',
-      //         {
-      //           base64image: imgData,
-      //           counter: imgCtr
-      //         }).then((res)=>{
-      //           console.log(res["data"]["res"])
-      //           if(res["data"]["res"] == "no"){
+          axios.post('http://localhost:3000/upload/image',
+              {
+                base64image: imgData,
+                counter: imgCtr
+              }).then((res)=>{
+                console.log(res["data"]["res"])
+                if(res["data"]["res"] == "no"){
 
-      //             ctx.font = "18px Exo"; 
-      //             ctx.fillStyle = "red";
-      //             ctx.fillText('No Dumbells are available!', wd/3, 30,);
-      //           }
-      //         }).catch((err)=>{
+                  ctx.font = "18px Exo"; 
+                  ctx.fillStyle = "red";
+                  ctx.fillText('No Dumbells are available!', wd/3, 30,);
+                }
+              }).catch((err)=>{
 
-      //         })
-      //     imgCtr += 100;
+              })
+          imgCtr += 100;
           
-      //   }, 
-      //   300 )
+        }, 
+        300 )
         
-      // }
+      }
       
 
       ctx.restore();
