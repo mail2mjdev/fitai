@@ -20,7 +20,7 @@ import Stats from 'stats.js';
 import axios from 'axios'; //import axios from 'axios';
 // import { fs } from "fs";
 
-import {drawBoundingBox, drawKeypoints, drawSkeleton, isMobile, toggleLoadingUI, global_zero, finalStat} from './demo_util';
+import {drawBoundingBox, drawKeypoints, drawSkeleton, isMobile, toggleLoadingUI, global_zero, finalStat, bothCtr, resetCounter} from './demo_util';
 import Axios from 'axios';
 
 let wd = 600; //window.innerWidth - 20;
@@ -188,7 +188,7 @@ function setupGui(cameras, net) {
     wko_started = 1
     done = 0
     global_zero();
-
+    resetCounter()
     imgCtr = 100;
   })
 
@@ -460,7 +460,7 @@ function detectPoseInRealTime(video, net) {
           //console.log('Repetitions: ', rep_count); //comment
           rep_count = rep_count + drawKeypoints(keypoints, minPartConfidence, ctx, 
             rep_count, wko_started, guiState.activity.Activity);
-
+          bothCtr(ctx)
           if (wko_started == 1 && done == 0){
             ctx.font = "18px Exo"; 
             ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 90,);
@@ -531,6 +531,7 @@ function detectPoseInRealTime(video, net) {
               last_rep = rep_count;
             }
             var finalCtrStat = finalStat();
+            //
             wko_started = 0;
             ctx.font = "24px Exo"; 
             ctx.fillStyle = "green";

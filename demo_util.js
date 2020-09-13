@@ -16,6 +16,7 @@
  */
 import * as posenet from '@tensorflow-models/posenet';
 import * as tf from '@tensorflow/tfjs';
+import { registerCallbackConstructor } from '@tensorflow/tfjs';
 import * as fs from 'fs'; //added
 
 const color = 'chartreuse';
@@ -194,6 +195,7 @@ export function weight_lifting_calc(keypoints, minConfidence, ctx, wko_started){
           return 1;
         }
       }
+      //
     }
   return 0;
 }
@@ -241,6 +243,7 @@ export function dumbell_lifting_calc(keypoints, minConfidence, ctx, wko_started)
           return 1;
         }
       }
+      
     }
   return 0;
 }
@@ -296,6 +299,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           return 1;
         }
       }
+      
     }
 
     // bisep curl
@@ -345,9 +349,24 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
             return 1;
           }
         }
+        
       }
 
   return 0;
+}
+
+export function bothCtr(ctx){
+  ctx.font = "18px Exo"; 
+  ctx.fillText(`Dumbell Press : ${counterDP}`, 10, 400,);
+  ctx.fillText(`Biceps Curl : ${counterBC}`, 10, 420,);
+}
+
+export function resetCounter(){
+  counterDP = 0
+  counterBC = 0
+  // ctx.font = "18px Exo";
+  // ctx.fillText(`Dumbell Press : ${counterDP}`, 10, 400,);
+  // ctx.fillText(`Biceps Curl : ${counterBC}`, 10, 420,);
 }
 
 export function finalStat(){
