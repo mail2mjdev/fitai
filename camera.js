@@ -461,7 +461,7 @@ function detectPoseInRealTime(video, net) {
           bothCtr(ctx)
           if (wko_started == 1 && done == 0){
             ctx.font = "18px Exo"; 
-            ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 90,);
+            //ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 90,);
             //ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 40,);
             ctx.fillText(guiState.activity.Activity + ' workout has started', 20, 490,);
             if (timer == 0){
