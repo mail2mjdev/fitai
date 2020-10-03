@@ -356,9 +356,12 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
 }
 
 export function bothCtr(ctx){
-  ctx.font = "18px Exo"; 
-  ctx.fillText(`Dumbell Press : ${counterDP}`, 10, 400,);
-  ctx.fillText(`Biceps Curl : ${counterBC}`, 10, 420,);
+  // ctx.font = "18px Exo"; 
+  // ctx.fillText(`Dumbell Press : ${counterDP}`, 10, 400,);
+  // ctx.fillText(`Biceps Curl : ${counterBC}`, 10, 420,);
+ 
+  $("#bcreps").text(counterBC.toString())
+  $("#dpreps").text(counterDP.toString())
 }
 
 export function resetCounter(){
@@ -372,15 +375,19 @@ export function resetCounter(){
 export function finalStat(){
   //console.log();
   if (counterDP > 0 && counterBC === 0 )
-    return `Dumbell Press : ${counterDP}`
+    return `Dumbell Press : ${counterDP} Reps`
   else if (counterBC > 0 && counterDP === 0)
-    return `Biceps Curl : ${counterBC}`
+    return `Biceps Curl : ${counterBC} Reps`
   else if (counterBC > 0 && counterDP > 0)
-    return `Biceps Curl : ${counterBC}, Dumbell Press : ${counterDP}`
+    return `Biceps Curl : ${counterBC} Reps, Dumbell Press : ${counterDP} Reps`
 }
 
 export function global_zero(){
   prev = 0;
+  counterBC = 0;
+  counterDP = 0;
+  $("#bcreps").text("0")
+  $("#dpreps").text("0")
 }
 
 export function drawKeypoints(keypoints, minConfidence, ctx, 

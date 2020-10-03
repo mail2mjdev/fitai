@@ -14,14 +14,22 @@
  * limitations under the License.
  * =============================================================================
  */
+import jquery from 'jquery';
+window.jQuery = jquery;
+window.$ = jquery;
+
 import * as posenet from '@tensorflow-models/posenet';
 import dat from 'dat.gui';
 import Stats from 'stats.js';
-import axios from 'axios'; //import axios from 'axios';
+// import axios from 'axios'; //import axios from 'axios';
 // import { fs } from "fs";
+
+// import * as jqueryknob from 'jquery-knob';
 
 import {drawBoundingBox, drawKeypoints, drawSkeleton, isMobile, toggleLoadingUI, global_zero, finalStat, bothCtr, resetCounter} from './demo_util';
 import Axios from 'axios';
+
+let durationKnob = $(".dial1");
 
 let wd = 600; //window.innerWidth - 20;
 let ht = 500;//window.innerHeight - 10;
@@ -36,6 +44,8 @@ var count_down = 0;
 var act_dur = 0;
 var last_rep = 0;
 const stats = new Stats();
+
+let isModalOpen = 0;
 
 var imgCtr = 100;
 var imgData = ""
@@ -180,6 +190,11 @@ function setupGui(cameras, net) {
     act_dur = 0;
     let rep_val = document.getElementById('rep-input').value;
     let dur_val = document.getElementById('dur-input').value;
+
+    // init
+    durationKnob.val(dur_val).trigger('change');
+
+
     guiState.activity.Repetitions = parseInt(rep_val);
     guiState.activity.Duration_min = parseInt(dur_val);
     console.log("start");  
@@ -201,25 +216,25 @@ function setupGui(cameras, net) {
       done = 0
       global_zero();
       act_dur = 0;  
+
+      $("#bcreps").text("0")
+      $("#dpreps").text("0")
+      durationKnob.val(0).trigger('change');
   })
 
-  document.getElementById('weight-lift').addEventListener('click', function(){
+  // document.getElementById('weight-lift').addEventListener('click', function(){
 
-    // let jj = document.getElementById('jumping-jack')
-    // jj.classList.remove("workout-active")
-    document.getElementById('weight-lift').classList.add("workout-active")
-    guiState.activity.Activity = "Weight Lifting"
+  //   document.getElementById('weight-lift').classList.add("workout-active")
+  //   guiState.activity.Activity = "Weight Lifting"
   
-  })
+  // })
 
-  document.getElementById('dumbell-lift').addEventListener('click', function(){
-
-    // let jj = document.getElementById('jumping-jack')
-    // jj.classList.remove("workout-active")
-    document.getElementById('dumbell-lift').classList.add("workout-active")
-    guiState.activity.Activity = "Dumbell Lifting"
+  // document.getElementById('dumbell-lift').addEventListener('click', function(){
+  //   document.getElementById('dumbell-lift').classList.add("workout-active")
+  //   guiState.activity.Activity = "Dumbell Lifting"
   
-  })
+  // })
+
   // document.getElementById('jumping-jack').addEventListener('click', function(){
   
   //   let wl = document.getElementById('weight-lift')
@@ -417,32 +432,32 @@ function detectPoseInRealTime(video, net) {
        * file stream modify object extract image
        */
 
-      if(wko_started === 1 && timer !== 0){
-         imgData = canvas.toDataURL();
+      // if(wko_started === 1 && timer !== 0){
+      //    imgData = canvas.toDataURL();
         
-        setTimeout( function(){
+      //   setTimeout( function(){
           
-          axios.post('http://localhost:3000/upload/image',
-              {
-                base64image: imgData,
-                counter: imgCtr
-              }).then((res)=>{
-                console.log(res["data"]["res"])
-                if(res["data"]["res"] == "no"){
+      //     axios.post('http://localhost:3000/upload/image',
+      //         {
+      //           base64image: imgData,
+      //           counter: imgCtr
+      //         }).then((res)=>{
+      //           console.log(res["data"]["res"])
+      //           if(res["data"]["res"] == "no"){
 
-                  ctx.font = "18px Exo"; 
-                  ctx.fillStyle = "red";
-                  ctx.fillText('No Dumbells are available!', wd/3, 30,);
-                }
-              }).catch((err)=>{
+      //             ctx.font = "18px Exo"; 
+      //             ctx.fillStyle = "red";
+      //             ctx.fillText('No Dumbells are available!', wd/3, 30,);
+      //           }
+      //         }).catch((err)=>{
 
-              })
-          imgCtr += 100;
+      //         })
+      //     imgCtr += 100;
           
-        }, 
-        300 )
+      //   }, 
+      //   300 )
         
-      }
+      // }
       
 
       ctx.restore();
@@ -509,6 +524,9 @@ function detectPoseInRealTime(video, net) {
                 
                 ctx.fillText('Duration: ' + act_dur + 's', 430, 90,);
                 //ctx.fillText('Duration: ' + act_dur + 's', 10, 90,);
+
+                // change value of duration -ve
+                durationKnob.val(( act_dur <= guiState.activity.Duration_min ? (guiState.activity.Duration_min - act_dur) : 0)).trigger('change');
                 
                 if (guiState.activity.Activity == 'Weight Lifting' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
                   done = 1
@@ -529,15 +547,24 @@ function detectPoseInRealTime(video, net) {
               last_rep = rep_count;
             }
             var finalCtrStat = finalStat();
+            
             //
             wko_started = 0;
             ctx.font = "24px Exo"; 
             ctx.fillStyle = "green";
-            //ctx.fillText('DONE!!', 210, 250,); (wd/3.3), (ht/2)
-            //ctx.fillText('Completed!', (wd/2.4), (ht/2),);
-            ctx.fillText('Completed!', (600/2.4), (500/2),);
 
-            ctx.fillText(finalCtrStat, (600/4), (600/2),);
+            //ctx.fillText('Completed!', (600/2.4), (500/2),);
+
+            //ctx.fillText(finalCtrStat, (600/4), (600/2),);
+            var instance = M.Modal.getInstance(document.getElementById('modal1'))
+            if(!instance.isOpen)
+            {
+              $('#modal1').modal('open');
+              $("#modal-content1 h4").text("Workout Completed!");
+              $("#modal-content1 h1").text(finalCtrStat)
+            }
+            
+
             if (guiState.activity.Activity == 'Weight Lifting'){
               //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
               ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
@@ -559,7 +586,9 @@ function detectPoseInRealTime(video, net) {
             //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
             ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
             rep_count = 0;
+           
             global_zero();
+            act_dur = 0
           }
           else if (rep_count != guiState.activity.Repetitions || done == 0){
             wko_started = 0;
@@ -628,4 +657,38 @@ export async function bindPage() {
 navigator.getUserMedia = navigator.getUserMedia ||
     navigator.webkitGetUserMedia || navigator.mozGetUserMedia;
 // kick off the demo
-bindPage();
+//
+
+document.addEventListener("DOMContentLoaded",function(){
+
+  //here code
+  bindPage();
+  durationKnob.knob({
+    'min':0,
+    'max':60
+  });
+
+  $("#bcreps").text("0")
+  $("#dpreps").text("0")
+  $('.modal').modal();
+
+  $('#close-popup').on('click', function(){
+    $('#modal1').modal('close');
+    isModalOpen = 0;
+    rep_count = 0;
+    count_down = 0;
+    wko_started = 0
+    done = 0
+    global_zero();
+    act_dur = 0;  
+
+    $("#bcreps").text("0")
+    $("#dpreps").text("0")
+    durationKnob.val(0).trigger('change');
+  })
+  
+});
+
+function rotateDuration(){
+
+}
