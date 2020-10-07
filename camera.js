@@ -556,13 +556,7 @@ function detectPoseInRealTime(video, net) {
             //ctx.fillText('Completed!', (600/2.4), (500/2),);
 
             //ctx.fillText(finalCtrStat, (600/4), (600/2),);
-            var instance = M.Modal.getInstance(document.getElementById('modal1'))
-            if(!instance.isOpen)
-            {
-              $('#modal1').modal('open');
-              $("#modal-content1 h4").text("Workout Completed!");
-              $("#modal-content1 h1").text(finalCtrStat)
-            }
+            
             
 
             if (guiState.activity.Activity == 'Weight Lifting'){
@@ -577,6 +571,13 @@ function detectPoseInRealTime(video, net) {
               global_zero();
             }
             timer = 0;
+            var instance = M.Modal.getInstance(document.getElementById('modal1'))
+            if(!instance.isOpen)
+            {
+              $('#modal1').modal('open');
+              $("#modal-content1 h4").text("Workout Completed!");
+              $("#modal-content1 h1").text(finalCtrStat)
+            }
           }else if (guiState.activity.Activity == 'Dumbell Lifting'){
             //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
             ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
@@ -589,6 +590,7 @@ function detectPoseInRealTime(video, net) {
            
             global_zero();
             act_dur = 0
+            
           }
           else if (rep_count != guiState.activity.Repetitions || done == 0){
             wko_started = 0;
