@@ -219,6 +219,8 @@ function setupGui(cameras, net) {
 
       $("#bcreps").text("0")
       $("#dpreps").text("0")
+      $("#first-card").addClass("visibility-off");
+      $("#second-card").addClass("visibility-off");
       durationKnob.val(0).trigger('change');
   })
 
