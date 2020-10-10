@@ -163,6 +163,10 @@ input.dial1{
 .container {
   padding: 2px 16px;
 }
+
+.visibility-off{
+    visibility: hidden;
+}
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -190,18 +194,19 @@ input.dial1{
             <canvas id="output" />
         </div>
         <div id="select-stats">
-            <div class="card">
+            
+
+
+            <div id="first-card" class="card workout-card visibility-off">
                 <strong>Biceps Curl</strong>
                 <h1 id="bcreps" style="margin: 0px;">0</h1>
                 <h6>Reps</h6>
             </div>
-            <div class="card">
+            <div id="second-card" class="card workout-card visibility-off">
                 <strong>Dumbell Press</strong>
                 <h1 id="dpreps" style="margin: 0px;">0</h1>
                 <h6>Reps</h6>
             </div>
-
-
             <p class="text-center mb-4"> <strong>Duration</strong> </p>
             <br/>
             <input 
@@ -212,6 +217,8 @@ input.dial1{
             data-thickness=".2"
             data-angleOffset="180"
             class="dial1">
+
+
         </div>
         <div class="control text-center">
             

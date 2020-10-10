@@ -17,7 +17,6 @@
 import * as posenet from '@tensorflow-models/posenet';
 import * as tf from '@tensorflow/tfjs';
 import { registerCallbackConstructor } from '@tensorflow/tfjs';
-import * as fs from 'fs'; //added
 
 const color = 'chartreuse';
 const boundingBoxColor = 'darkGrey';
@@ -25,6 +24,10 @@ const lineWidth = 2;
 var prev = 0;
 let counterBC = 0;
 let counterDP = 0;
+
+let firstWorkout = '';
+
+
 // export const tryResNetButtonName = 'tryResNetButton';
 // export const tryResNetButtonText = '[New] Try ResNet50';
 // const tryResNetButtonTextCss = 'width:100%;text-decoration:underline;';
@@ -259,7 +262,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
   const right_shoulder_y = keypoints[6].position.y
   const left_wrist_y = keypoints[9].position.y
   const left_shoulder_y = keypoints[5].position.y
-  if (right_ident_dp && left_ident_dp && wko_started == 1 && (right_wrist_y < right_shoulder_y && left_wrist_y < left_shoulder_y) ) {
+  if (right_ident_dp && left_ident_dp && wko_started === 1 && (right_wrist_y < right_shoulder_y && left_wrist_y < left_shoulder_y) ) {
       console.log("Dumbell Press")
       const delta_rx_dp = keypoints[8].position.x - keypoints[6].position.x;
       const delta_ry_dp = keypoints[7].position.y - keypoints[5].position.y;
@@ -273,7 +276,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
       
       if (right_teta_dp > 0){
         ctx.font = "25px Arial";
-        ctx.fillStyle = "red";
+        ctx.fillStyle = "green";
         ctx.fillText('Dumbell Press Down', 10, 50,);
         if (prev == 0){
           prev = -1;
@@ -281,7 +284,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
         }
         else if (prev == 1){
           prev = -1;
-          counterDP += 1;
+         
           return 1;
         }
       }
@@ -295,7 +298,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
         }
         else if (prev == -1){
           prev = 1;
-          
+          counterDP += 1;
           return 1;
         }
       }
@@ -308,7 +311,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
     // 7 -> left elbow || 9 left wrist
     const left_ident = keypoints[7].score > minConfidence && keypoints[9].score > minConfidence
   
-    if (right_ident && left_ident && wko_started == 1 && (right_wrist_y > right_shoulder_y || left_wrist_y > left_shoulder_y)) {  
+    if (right_ident && left_ident && wko_started === 1 && (right_wrist_y > right_shoulder_y || left_wrist_y > left_shoulder_y)) {  
         console.log("Bisecp Curl")
 
         const delta_rx = keypoints[10].position.x - keypoints[8].position.x;
@@ -331,7 +334,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           }
           else if (prev == 1){
             prev = -1;
-            counterBC += 1;
+            
             return 1;
           }
         }
@@ -345,7 +348,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           }
           else if (prev == -1){
             prev = 1;
-            
+            counterBC += 1;
             return 1;
           }
         }
@@ -359,9 +362,52 @@ export function bothCtr(ctx){
   // ctx.font = "18px Exo"; 
   // ctx.fillText(`Dumbell Press : ${counterDP}`, 10, 400,);
   // ctx.fillText(`Biceps Curl : ${counterBC}`, 10, 420,);
+  if(counterBC === 1 && counterDP === 0){
+    firstWorkout = 'BC'
+    $("#first-card").removeClass("visibility-off")
+  }
+  if(counterDP === 1 && counterBC === 0){
+    firstWorkout = 'DP'
+    $("#first-card").removeClass("visibility-off")
+  }
+
+
+  if(firstWorkout == "BC"){
+    $("#first-card strong").text("Bicep Curl");
+    $("#first-card h1").text(counterBC.toString());
+
+    if(counterDP == 1){
+      $("#second-card").removeClass("visibility-off");
+      $("#second-card strong").text("Dumbell Press");
+      $("#second-card h1").text(counterDP.toString())
+    } else if(counterDP > 1){
+      // $("#second-card strong").text("Dumbell Press");
+      $("#second-card h1").text(counterDP.toString());
+    }
+   
+  }
+  else if(firstWorkout == "DP"){
+    // console.log("first Workout id DC")
+    $("#first-card strong").text("Dumbell Press");
+    $("#first-card h1").text(counterDP.toString());
+
+
+    if(counterBC == 1){
+      $("#second-card").removeClass("visibility-off");
+      $("#second-card strong").text("Bicep Curl");
+      $("#second-card h1").text(counterBC.toString())
+    } else if(counterBC > 1){
+      // $("#second-card strong").text("Dumbell Press");
+      $("#second-card h1").text(counterBC.toString());
+    }
+    
+  }
+
+  //console.log("First Workout : ", firstWorkout)
+  //$("#first-card strong").text("hello")
  
-  $("#bcreps").text(counterBC.toString())
-  $("#dpreps").text(counterDP.toString())
+  // $("#bcreps").text(counterBC.toString())
+  // $("#dpreps").text(counterDP.toString())
 }
 
 export function resetCounter(){

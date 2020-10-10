@@ -473,8 +473,10 @@ function detectPoseInRealTime(video, net) {
           //console.log('Repetitions: ', rep_count); //comment
           rep_count = rep_count + drawKeypoints(keypoints, minPartConfidence, ctx, 
             rep_count, wko_started, guiState.activity.Activity);
-          bothCtr(ctx)
+          // bothCtr(ctx)
           if (wko_started == 1 && done == 0){
+
+            bothCtr(ctx)
             ctx.font = "18px Exo"; 
             //ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 90,);
             //ctx.fillText('Repetitions: ' + Math.round(rep_count/2), 10, 40,);
@@ -538,6 +540,7 @@ function detectPoseInRealTime(video, net) {
                   done = 1
                 } else if (guiState.activity.Activity == 'Workout' && (Math.round(rep_count/2) == guiState.activity.Repetitions || act_dur == guiState.activity.Duration_min ) ){
                   done = 1
+                  console.log("Reps ",Math.round(rep_count/2), " Threshold :", guiState.activity.Repetitions)
                 }
               }, 1000);
             }
@@ -546,17 +549,24 @@ function detectPoseInRealTime(video, net) {
             if (wko_started == 1){
               last_rep = rep_count;
             }
+           
             var finalCtrStat = finalStat();
-            
             //
             wko_started = 0;
             ctx.font = "24px Exo"; 
             ctx.fillStyle = "green";
 
-            //ctx.fillText('Completed!', (600/2.4), (500/2),);
+            ctx.fillText('Completed!', (600/2.4), (500/2),);
 
-            //ctx.fillText(finalCtrStat, (600/4), (600/2),);
-            
+            ctx.fillText(finalCtrStat, (600/4), (600/2),);
+           
+            var instance1 = M.Modal.getInstance(document.getElementById('modal1'))
+            if(!instance1.isOpen)
+            {
+              $('#modal1').modal('open');
+              $("#modal-content1 h4").text("Workout Completed!");
+              $("#modal-content1 h1").text( finalCtrStat )
+            }
             
 
             if (guiState.activity.Activity == 'Weight Lifting'){
@@ -570,14 +580,11 @@ function detectPoseInRealTime(video, net) {
               rep_count = 0;
               global_zero();
             }
+            
             timer = 0;
-            var instance = M.Modal.getInstance(document.getElementById('modal1'))
-            if(!instance.isOpen)
-            {
-              $('#modal1').modal('open');
-              $("#modal-content1 h4").text("Workout Completed!");
-              $("#modal-content1 h1").text(finalCtrStat)
-            }
+            
+            
+            
           }else if (guiState.activity.Activity == 'Dumbell Lifting'){
             //ctx.fillText('Duration: ' + act_dur + 's', 160, 300,);
             ctx.fillText(`${guiState.activity.Activity} in `+  act_dur + 's', (wd/2.9), ( (ht/2) + 80 ),);
@@ -591,6 +598,9 @@ function detectPoseInRealTime(video, net) {
             global_zero();
             act_dur = 0
             
+
+
+   
           }
           else if (rep_count != guiState.activity.Repetitions || done == 0){
             wko_started = 0;
@@ -676,13 +686,15 @@ document.addEventListener("DOMContentLoaded",function(){
 
   $('#close-popup').on('click', function(){
     $('#modal1').modal('close');
-    isModalOpen = 0;
     rep_count = 0;
+    wko_started = 0;
+    done = 0;
+    timer = 0;
+    t0 = 0;
     count_down = 0;
-    wko_started = 0
-    done = 0
+    act_dur = 0;
+    last_rep = 0;
     global_zero();
-    act_dur = 0;  
 
     $("#bcreps").text("0")
     $("#dpreps").text("0")
