@@ -167,6 +167,34 @@ input.dial1{
 .visibility-off{
     visibility: hidden;
 }
+
+.switch label input[type="checkbox"] {
+    opacity: 0 !important;
+    width: 0;
+    height: 0;
+}
+[type="checkbox"]:not(:checked), [type="checkbox"]:checked {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.switch label input[type="checkbox"]:checked + .lever {
+    background-color: #84c7c1;
+}
+.switch label .lever {
+    content: "";
+    display: inline-block;
+    position: relative;
+    width: 36px;
+    height: 14px;
+    background-color: rgba(0,0,0,0.38);
+    border-radius: 15px;
+    margin-right: 10px;
+    -webkit-transition: background 0.3s ease;
+    transition: background 0.3s ease;
+    vertical-align: middle;
+    margin: 0 8px;
+}
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
@@ -244,6 +272,18 @@ input.dial1{
                 <div class="card">
                     <strong>Duration (Sec)</strong>
                     <input id="dur-input" value="60" placeholder="" />
+                </div>
+                <div class="card">
+                    <strong>Skeleton</strong>
+                    <!-- Switch -->
+  <div class="switch">
+    <label>
+      Off
+      <input id="slider-skeleton" type="checkbox">
+      <span class="lever"></span>
+      On
+    </label>
+  </div>
                 </div>
                 
             </div>

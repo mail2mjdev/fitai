@@ -187,6 +187,8 @@ function setupGui(cameras, net) {
   document.getElementById('start-workout').addEventListener('click', function(){
     /// for auto detect workout 
     guiState.activity.Activity = "Workout"
+    guiState.output.showSkeleton = $("#slider-skeleton").is(":checked") ? true : false;
+    guiState.output.showPoints = $("#slider-skeleton").is(":checked") ? true : false;
     act_dur = 0;
     let rep_val = document.getElementById('rep-input').value;
     let dur_val = document.getElementById('dur-input').value;
