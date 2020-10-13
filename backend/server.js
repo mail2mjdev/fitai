@@ -52,7 +52,7 @@ app.post('/upload/image', uploadImage, triggerScript)
 function triggerScript(req, res, next){
 
     var spawn = require("child_process").spawn; 
-    var process = spawn('python',["./script_mobile.py", req.body.filesdata] ); 
+    var process = spawn('python',["./script_dumbell.py", req.body.filesdata] ); 
     tempArr = []
   
     // Takes stdout data from script which executed 
