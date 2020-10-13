@@ -344,6 +344,7 @@ export function workout_calc(keypoints, minConfidence, ctx, wko_started){
           ctx.fillText('Biceps Curl Up', 10, 50,);
           if (prev == 0){
             prev = 1;
+            
             return 0;
           }
           else if (prev == -1){
@@ -449,7 +450,8 @@ export function drawKeypoints(keypoints, minConfidence, ctx,
     }
 
     const {y, x} = keypoint.position;
-    drawPoint(ctx, y * scale, x * scale, 3, color, keypoint.part);
+    if($("#slider-skeleton").is(":checked"))
+      drawPoint(ctx, y * scale, x * scale, 3, color, keypoint.part);
     
     //console.log(keypoint);
   }

@@ -188,7 +188,7 @@ function setupGui(cameras, net) {
     /// for auto detect workout 
     guiState.activity.Activity = "Workout"
     guiState.output.showSkeleton = $("#slider-skeleton").is(":checked") ? true : false;
-    guiState.output.showPoints = $("#slider-skeleton").is(":checked") ? true : false;
+    //guiState.output.showPoints = $("#slider-skeleton").is(":checked") ? true : false;
     act_dur = 0;
     let rep_val = document.getElementById('rep-input').value;
     let dur_val = document.getElementById('dur-input').value;
@@ -223,6 +223,7 @@ function setupGui(cameras, net) {
       $("#dpreps").text("0")
       $("#first-card").addClass("visibility-off");
       $("#second-card").addClass("visibility-off");
+      $("#result-op").html("");
       durationKnob.val(0).trigger('change');
   })
 
@@ -521,7 +522,9 @@ function detectPoseInRealTime(video, net) {
               // else if (guiState.activity.Activity == 'Jumping jack' && act_dur == guiState.activity.Duration_min){
               //   done = 1
               // }
-              setTimeout( function(){
+              
+              
+              //setTimeout( function(){
                 act_dur = Math.round(new Date() / 1000 - t0)
                 // console.log(new Date() / 1000)
                 console.log("Actual duration: ", act_dur);
@@ -546,7 +549,7 @@ function detectPoseInRealTime(video, net) {
                   done = 1
                   console.log("Reps ",Math.round(rep_count/2), " Threshold :", guiState.activity.Repetitions)
                 }
-              }, 1000);
+              //}, 1000);
             }
           }
           else if(done == 1) {
@@ -560,17 +563,18 @@ function detectPoseInRealTime(video, net) {
             ctx.font = "24px Exo"; 
             ctx.fillStyle = "green";
 
-            ctx.fillText('Completed!', (600/2.4), (500/2),);
+            //ctx.fillText('Completed!', (600/2.4), (500/2),);
 
-            ctx.fillText(finalCtrStat, (600/4), (600/2),);
+            //ctx.fillText(finalCtrStat, (600/4), (600/2),);
            
-            var instance1 = M.Modal.getInstance(document.getElementById('modal1'))
-            if(!instance1.isOpen)
-            {
-              $('#modal1').modal('open');
-              $("#modal-content1 h4").text("Workout Completed!");
-              $("#modal-content1 h1").text( finalCtrStat )
-            }
+            // var instance1 = M.Modal.getInstance(document.getElementById('modal1'))
+            // if(!instance1.isOpen)
+            // {
+            //   $('#modal1').modal('open');
+            //   $("#modal-content1 h4").text("Workout Completed!");
+            //   $("#modal-content1 h1").text( finalCtrStat )
+            // }
+            $("#result-op").html("<strong>Workout Completed!</strong><br/> <p>"+finalCtrStat+"</p>");
             
 
             if (guiState.activity.Activity == 'Weight Lifting'){
@@ -686,24 +690,24 @@ document.addEventListener("DOMContentLoaded",function(){
 
   $("#bcreps").text("0")
   $("#dpreps").text("0")
-  $('.modal').modal();
+  //$('.modal').modal();
 
-  $('#close-popup').on('click', function(){
-    $('#modal1').modal('close');
-    rep_count = 0;
-    wko_started = 0;
-    done = 0;
-    timer = 0;
-    t0 = 0;
-    count_down = 0;
-    act_dur = 0;
-    last_rep = 0;
-    global_zero();
+  // $('#close-popup').on('click', function(){
+  //   $('#modal1').modal('close');
+  //   rep_count = 0;
+  //   wko_started = 0;
+  //   done = 0;
+  //   timer = 0;
+  //   t0 = 0;
+  //   count_down = 0;
+  //   act_dur = 0;
+  //   last_rep = 0;
+  //   global_zero();
 
-    $("#bcreps").text("0")
-    $("#dpreps").text("0")
-    durationKnob.val(0).trigger('change');
-  })
+  //   $("#bcreps").text("0")
+  //   $("#dpreps").text("0")
+  //   durationKnob.val(0).trigger('change');
+  // })
   
 });
 
